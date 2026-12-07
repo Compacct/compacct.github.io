@@ -1,4 +1,142 @@
 {
+  "air-chef": {
+    "title": "AirChef: Cloud ERP for In-Flight Food Production and Supply",
+    "subtitle": "",
+    "article": [
+      {
+        "t": "html",
+        "html": "<h2>Client background</h2><p>AirChef was founded in 2016 with the aim of bringing authentic Indian food to the skies. Preparing meals for in-flight service brings together orders, ingredients, kitchen production and timely supply.</p><h2>Implementation</h2><p>AirChef began using COMPACCT ERP in 2026. The implementation connects sales and distribution, material management and production on one cloud platform, so the team can work from shared records as orders move from ingredients to finished meals.</p>"
+      }
+    ],
+    "features": null,
+    "benefits": null,
+    "faq": [],
+    "brochure": false,
+    "image": null,
+    "slug": "air-chef",
+    "name": "AirChef",
+    "modulesTitle": "The modules of COMPACCT ERP used by AirChef are listed below:",
+    "modules": [
+      "Sales & Distribution Management",
+      "Material Management",
+      "Production Management"
+    ],
+    "logo": "air-chef.webp",
+    "seoTitle": "AirChef: Cloud ERP for In-Flight Food Production and Supply | COMPACCT",
+    "metaDescription": "Discover how AirChef uses COMPACCT to support cloud ERP for In-Flight Food Production and Supply. Explore the customer story.",
+    "card": "Cloud ERP connecting in-flight food production, materials and supply."
+  },
+  "affidabile-healthcare": {
+    "title": "Affidabile Healthcare: Cloud ERP for Medicine Distribution",
+    "subtitle": "",
+    "article": [
+      {
+        "t": "html",
+        "html": "<h2>Client background</h2><p>Affidabile Healthcare Pvt. Ltd. is a major medicine distributor in the Kolkata region. Distribution at this scale depends on accurate stock, timely order processing and accounts that keep pace with sales.</p><h2>Implementation</h2><p>Affidabile Healthcare began using COMPACCT ERP in 2026. The implementation brings sales and distribution, financial management and material management together, giving the team a connected view of orders, inventory and accounts.</p>"
+      }
+    ],
+    "features": null,
+    "benefits": null,
+    "faq": [],
+    "brochure": false,
+    "image": null,
+    "slug": "affidabile-healthcare",
+    "name": "Affidabile Healthcare",
+    "modulesTitle": "The modules of COMPACCT ERP used by Affidabile Healthcare are listed below:",
+    "modules": [
+      "Sales & Distribution Management",
+      "Financial Management",
+      "Material Management"
+    ],
+    "logo": "affidabile-healthcare.webp",
+    "seoTitle": "Affidabile Healthcare: Cloud ERP for Medicine Distribution | COMPACCT",
+    "metaDescription": "Discover how Affidabile Healthcare uses COMPACCT to support cloud ERP for Medicine Distribution. Explore the customer story.",
+    "card": "Cloud ERP for sales, stock and accounts in medicine distribution."
+  },
+  "kreamz": {
+    "title": "Kreamz: Cloud ERP and POS for a Growing Bakery Chain",
+    "subtitle": "",
+    "article": [
+      {
+        "t": "html",
+        "html": "<h2>Client background</h2><p>Kreamz is a Kolkata-based bakery and confectionery chain that has expanded rapidly across West Bengal. A growing outlet network needs production, stock, billing and accounts to stay coordinated.</p><h2>Implementation</h2><p>Kreamz began using COMPACCT in 2025. The implementation connects production, material management, sales and distribution and financial management with POS operations at the outlets, so counter sales and back-office work run on one cloud platform.</p>"
+      }
+    ],
+    "features": null,
+    "benefits": null,
+    "faq": [],
+    "brochure": false,
+    "image": null,
+    "slug": "kreamz",
+    "name": "Kreamz",
+    "modulesTitle": "The modules of COMPACCT used by Kreamz are listed below:",
+    "modules": [
+      "Sales & Distribution Management",
+      "Financial Management",
+      "Material Management",
+      "Production Management",
+      "POS Operations"
+    ],
+    "logo": "kreamz.webp",
+    "seoTitle": "Kreamz: Cloud ERP and POS for a Growing Bakery Chain | COMPACCT",
+    "metaDescription": "Discover how Kreamz uses COMPACCT to support cloud ERP and POS for a Growing Bakery Chain. Explore the customer story.",
+    "card": "Cloud ERP and POS for bakery production, outlets and accounts."
+  },
+  "shimna-engineering": {
+    "title": "Shimna Engineering: Cloud ERP for Railway Spring Manufacturing",
+    "subtitle": "",
+    "article": [
+      {
+        "t": "html",
+        "html": "<h2>Client background</h2><p>Shimna Engineering Pvt. Ltd. is a contract manufacturer of railway springs based in Howrah. Contract manufacturing depends on careful control of raw materials and production against each order.</p><h2>Implementation</h2><p>Shimna Engineering began using COMPACCT ERP in 2024. The implementation focuses on material management and production, giving the team a connected record of materials and manufacturing activity.</p>"
+      }
+    ],
+    "features": null,
+    "benefits": null,
+    "faq": [],
+    "brochure": false,
+    "image": null,
+    "slug": "shimna-engineering",
+    "name": "Shimna Engineering",
+    "modulesTitle": "The modules of COMPACCT ERP used by Shimna Engineering are listed below:",
+    "modules": [
+      "Material Management",
+      "Production Management"
+    ],
+    "logo": "shimna-engineering.webp",
+    "seoTitle": "Shimna Engineering: Cloud ERP for Railway Spring Manufacturing | COMPACCT",
+    "metaDescription": "Discover how Shimna Engineering uses COMPACCT to support cloud ERP for Railway Spring Manufacturing. Explore the customer story.",
+    "card": "Cloud ERP for materials and production in railway spring manufacturing."
+  },
+  "lalbaba-rice": {
+    "title": "Lalbaba Foods: Cloud ERP for Rice Milling and Distribution",
+    "subtitle": "",
+    "article": [
+      {
+        "t": "html",
+        "html": "<h2>Client background</h2><p>The wider Lalbaba Rice operation traces its legacy to 1994, with multiple rice mills and processing units in West Bengal. Running several units means coordinating materials, production, sales and accounts across locations.</p><h2>Implementation</h2><p>Lalbaba Foods began using COMPACCT ERP in 2023. The implementation connects sales and distribution, financial management, material management, production and quotation management on one cloud platform.</p><p>Iconwizard also built an automated bridge that transfers transactions from COMPACCT ERP into Tally. Read more in our <a href=\"/services/tally-integration/#lalbaba-rice\">Tally Integration</a> service.</p>"
+      }
+    ],
+    "features": null,
+    "benefits": null,
+    "faq": [],
+    "brochure": false,
+    "image": null,
+    "slug": "lalbaba-rice",
+    "name": "Lalbaba Foods",
+    "modulesTitle": "The modules of COMPACCT ERP used by Lalbaba Foods are listed below:",
+    "modules": [
+      "Sales & Distribution Management",
+      "Financial Management",
+      "Material Management",
+      "Production Management",
+      "Quotation Management"
+    ],
+    "logo": "lalbaba-rice.webp",
+    "seoTitle": "Lalbaba Foods: Cloud ERP for Rice Milling and Distribution | COMPACCT",
+    "metaDescription": "Discover how Lalbaba Foods uses COMPACCT to support cloud ERP for Rice Milling and Distribution. Explore the customer story.",
+    "card": "Cloud ERP for rice production, distribution, quotations and accounts."
+  },
   "b-n-exports-uses-compacct-erp-compacct-crm-software": {
     "title": "B. N. Exports: ERP & CRM for Sesame Oil Manufacturing",
     "subtitle": "",

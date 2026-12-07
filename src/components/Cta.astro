@@ -1,19 +1,27 @@
 ---
 import { site } from '../data/site';
-interface Props { title?: string; button?: string; href?: string }
+interface Props {
+  title?: string; button?: string; href?: string;
+  /** Paragraph under the heading */
+  text?: string;
+  /** Set false to show `button` as the only action */
+  demo?: boolean;
+}
 const {
   title = site.cta,
   button = 'Contact Us',
   href = '/contact-us/',
+  text,
+  demo = true,
 } = Astro.props;
 ---
 
 <section class="wrap" style="padding-block: 20px 100px">
   <div class="cta">
-    <h2>{title}</h2>
+    {text ? <div class="cta__copy"><h2>{title}</h2><p>{text}</p></div> : <h2>{title}</h2>}
     <div class="cta__actions">
-      <a class="btn btn--yellow btn--lg" href={site.demoUrl}>Book a Demo <i>→</i></a>
-      <a class="btn btn--ghost btn--lg" href={href}>{button}</a>
+      {demo && <a class="btn btn--yellow btn--lg" href={site.demoUrl}>Book a Demo <i>→</i></a>}
+      <a class:list={['btn', 'btn--lg', demo ? 'btn--ghost' : 'btn--yellow']} href={href}>{button}</a>
     </div>
   </div>
 </section>

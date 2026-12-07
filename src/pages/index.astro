@@ -19,8 +19,8 @@ const partnerLogos = [
   { name: 'Matrix Telecom', file: 'matrix.png' },
   { name: 'Pine Labs', file: 'pinelabs.svg' },
 ];
-const clients = Object.values(caseStudies).map((c) => ({ slug: c.slug, name: c.name }));
-import { site, products, industryGroups, reasons, facts, stories, blogs } from '../data/site';
+import { site, products, industryGroups, reasons, facts, stories, blogs, clientWall } from '../data/site';
+const clients = clientWall.map((c) => ({ ...c, hasStory: c.slug in caseStudies }));
 
 const org = {
   '@context': 'https://schema.org',
@@ -154,17 +154,24 @@ const overviewImg: Record<string, string> = {
       <div class="clients-head rv">
         <div>
           <h2 id="clients-title" class="h2">Our clients</h2>
-          <p>Discover how businesses across India use COMPACCT. Select a client to explore their implementation story.</p>
+          <p>Discover how businesses across India use COMPACCT. Select a client marked with an arrow to explore their implementation story.</p>
         </div>
         <a class="link" href="/case-studies/">View all customer stories <i>→</i></a>
       </div>
       <ul class="clients-grid">
         {clients.map((c) => (
           <li>
-            <a class="client rv" href={`/works/${c.slug}/`} aria-label={`${c.name} case study`}>
-              <ClientLogo slug={c.slug} name={c.name} />
-              <span class="client__cap">{c.name}<i aria-hidden="true">→</i></span>
-            </a>
+            {c.hasStory ? (
+              <a class="client rv" href={`/works/${c.slug}/`} aria-label={`${c.name} case study`}>
+                <ClientLogo slug={c.slug} name={c.name} noLogo={c.noLogo} />
+                <span class="client__cap">{c.name}<i aria-hidden="true">→</i></span>
+              </a>
+            ) : (
+              <div class="client rv">
+                <ClientLogo slug={c.slug} name={c.name} noLogo={c.noLogo} />
+                <span class="client__cap">{c.name}</span>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -172,7 +179,10 @@ const overviewImg: Record<string, string> = {
   </section>
 
   <!-- Partners -->
-  <section class="strip" aria-label="Technology partners">
+  <section class="strip" aria-labelledby="partners-title">
+    <div class="wrap">
+      <h2 id="partners-title" class="h2" style="margin-bottom:26px">Our partners</h2>
+    </div>
     <div class="strip__track">
       {[0, 1].map((n) => (
         <div class="strip__set" aria-hidden={n === 1 ? 'true' : undefined}>

@@ -1,0 +1,99 @@
+---
+import ServicePage from '../../components/service/ServicePage.astro';
+import ServiceSection from '../../components/service/ServiceSection.astro';
+import ServiceTable from '../../components/service/ServiceTable.astro';
+
+const repo = 'https://github.com/santanucompacct/SqlServerDevLens-MCP';
+---
+
+<ServicePage
+  name="MCP Integration"
+  seoTitle="MCP Integration for SQL Server, ERP & APIs | Compacct"
+  description="Connect AI assistants to SQL Server, ERP systems and business APIs with Iconwizard’s custom MCP integration. Explore our publicly available SQL Server DevLens project."
+  h1="MCP Integration for SQL Server, ERP and Business APIs"
+  tagline="Give AI assistants access to the systems your business already runs."
+  intro={[
+    'Your sales history is in the ERP. Your pricing rules are in stored procedures. Your support team uses a different application, and some of your most important reports still come from a legacy database. An AI assistant can help with that work once it can reach the right information and use it in the right way.',
+    'Iconwizard builds Model Context Protocol (MCP) integrations that connect compatible AI assistants to approved databases, applications, reports and APIs. A manager can ask about overdue invoices and get figures from an approved report. A developer can inspect the stored procedure behind that report. An implementation team can compare legacy and modern system outputs before a rollout. Each team gets tools suited to its work and permissions.',
+  ]}
+  primary="Discuss Your MCP Integration"
+  secondary={{ label: 'Explore SQL Server DevLens', href: '#sql-server-devlens' }}
+  image="mcp-integration-hero"
+  alt="An AI assistant connects through an MCP gateway to SQL Server, an ERP dashboard, and a business API."
+  cta={{
+    title: 'Start with one question your team answers every week',
+    text: 'Tell us the question, which system holds the answer, and how your team gets it today. We’ll identify the report, database or API behind it and help you define an MCP pilot around that workflow.',
+  }}
+>
+  <ServiceSection>
+    <h2>What is Model Context Protocol?</h2>
+    <p>Model Context Protocol is a standard that lets compatible AI applications discover and call tools exposed by another system. An MCP server can also expose resources and reusable prompts. In a business integration, a tool might retrieve an order, run an approved report, inspect a database schema or submit a request for review. The tool defines the inputs and returns structured results from the connected system.</p>
+    <p>For example, instead of exporting a spreadsheet every time someone asks which invoices are overdue, an assistant can call an approved receivables tool with a customer, branch and date range. The ERP or database applies the business rules. The assistant explains the result and can point back to the source report.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>What we can build with MCP</h2>
+    <ServiceTable
+      head={['Use case', 'What the integration can do']}
+      links={{
+        'Application modernization': '/services/application-modernization/',
+        'Data migration and reconciliation': '/services/data-migration/',
+      }}
+      rows={[
+        ['SQL Server and Azure SQL exploration', 'Discover approved tables, views and procedures. Inspect columns and relationships, review stored procedure definitions, and run bounded read-only queries for investigation.'],
+        ['ERP and operational reporting', 'Bring sales, inventory, dispatch and receivables reports into an assistant. Use the same definitions as the existing ERP so terms such as net sales and available stock mean what your team expects.'],
+        ['Legacy system integration', 'Give an assistant access to selected information from an existing application through its database, APIs or reporting interfaces. Start with the workflows you need today and expand as the project develops.'],
+        ['Application modernization', 'Help engineers trace how a screen or report gets its data, document existing business logic, and compare old and new outputs before replacing a module.'],
+        ['Data migration and reconciliation', 'Compare source and destination counts, financial totals and record relationships. Summarise discrepancies and point reviewers to the transactions that need attention.'],
+        ['API development and testing', 'Bring approved API requests and test responses alongside the database investigation. This helps an engineer trace a result from the API back to the underlying procedure or record.'],
+        ['Controlled business workflows', 'Prepare an action for review, such as creating a support ticket or drafting an ERP update. Where execution is in scope, require the appropriate permissions and approval before applying it.'],
+      ]}
+    />
+  </ServiceSection>
+
+  <ServiceSection id="sql-server-devlens">
+    <h2>Meet SQL Server DevLens MCP</h2>
+    <p><strong>We built a SQL Server MCP tool for the work our engineers do every day.</strong></p>
+    <p><a href={repo}>SQL Server DevLens MCP</a> is a publicly available, MIT-licensed project developed by <a href="https://www.linkedin.com/in/santanu-das-iconwizard/">Santanu Das</a>, a Director of Iconwizard Technologies. We actively use DevLens in our internal projects, including a hosted Linux deployment. The public repository documents the Windows desktop application, its MCP adapter, and a separate experimental Linux headless build.</p>
+    <p>DevLens addresses a familiar engineering problem. When a report or API returns an unexpected result, the team often needs to inspect a table, read a stored procedure, run a test with known inputs and compare what comes back. DevLens brings those steps into a connected workflow.</p>
+    <ul>
+      <li><strong>Explore the database.</strong> List visible objects, inspect schemas and keys, read table data in pages, and run bounded read-only queries.</li>
+      <li><strong>Review stored procedures.</strong> Inspect parameter metadata and page through long definitions. Trace a calculation or status code to the logic that produces it.</li>
+      <li><strong>Test with known inputs.</strong> Stage authorised procedure executions and inspect multiple result sets, output parameters and return codes. Page through captured results without rerunning the procedure.</li>
+      <li><strong>Review proposed SQL changes.</strong> Supported workflows can stage procedure changes and selected table operations. For a stored procedure alteration, DevLens rechecks the definition revision and saves the prior definition before applying the change.</li>
+      <li><strong>Include Postman when useful.</strong> The optional integration works with a selected collection, bringing API request preparation and supported execution into the same investigation.</li>
+    </ul>
+    <p><a href={repo}>Explore the DevLens repository</a></p>
+
+    <h3>From a developer’s desktop to a hosted Linux service</h3>
+    <p>The Windows desktop workflow suits engineers working with a local approval interface. The separately documented Linux headless build can run as a service without a Windows desktop session. It supports independently configured instances for different databases and a read-only mode for discovery and reporting. Its operator authorisation model differs from the Windows desktop workflow, so we select the deployment and permissions around the customer’s environment and intended use.</p>
+    <p><a href={`${repo}/blob/master/docs/LINUX-HEADLESS.md`}>Read the Linux deployment documentation</a></p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Put business rules and permissions behind each tool</h2>
+    <p>For an accounts assistant, a tool called Get customer outstanding should use the approved report logic and respect the caller’s company and branch access. For a developer, a tool that inspects a stored procedure should be scoped to the relevant database. The answer is more useful when the tool knows which system owns the data and which business rule applies.</p>
+    <p>We define access at both the tool and source-system levels. SQL Server permissions govern what a database account can reach. Read-only access is a practical starting point for reporting and discovery. Where a workflow needs to change data or send a request, we agree on what can be prepared, who can authorise it, and how the result will be verified.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How we deliver an MCP integration</h2>
+    <ol>
+      <li><strong>Choose a workflow.</strong> Start with a task people already do, such as explaining an outstanding balance, finding a dispatch exception or investigating a report discrepancy.</li>
+      <li><strong>Identify the source of truth.</strong> Agree on the database, ERP report or API that owns each answer. Document the rules, filters and data the assistant is allowed to use.</li>
+      <li><strong>Build a limited pilot.</strong> Create the MCP tools for the agreed workflow. Test with representative inputs, including missing records and requests outside the user’s permissions.</li>
+      <li><strong>Validate with the people who use it.</strong> Compare the assistant’s results with the existing report or process. Check that it handles ambiguity, shows the source where appropriate, and responds clearly when there’s insufficient information.</li>
+      <li><strong>Deploy and expand.</strong> Configure access, document the tools and agree on ownership. Add more workflows once the first one works reliably for the team.</li>
+    </ol>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Frequently asked questions</h2>
+    <h3>Does SQL Server support MCP integration?</h3>
+    <p>Yes. <a href="https://learn.microsoft.com/en-us/sql/mcp/">Microsoft’s SQL MCP Server</a> is built on Data API builder. Iconwizard’s public DevLens project supports a workflow focused on SQL investigation, stored procedure development, controlled operations and optional Postman integration. We can also build a custom MCP server for a specific ERP or business workflow.</p>
+    <h3>Do we need to replace our ERP to use MCP?</h3>
+    <p>No. We can start with approved reports, views, procedures or APIs from your existing application. The right connection depends on how the system exposes its data and how your organisation grants access.</p>
+    <h3>Can we start with reporting only?</h3>
+    <p>Yes. A read-only pilot can answer questions from existing reports or help your team reconcile data. Workflows that take action can be evaluated separately once the reporting use case is established.</p>
+  </ServiceSection>
+</ServicePage>

@@ -1,0 +1,101 @@
+---
+import ServicePage from '../../components/service/ServicePage.astro';
+import ServiceSection from '../../components/service/ServiceSection.astro';
+import ServiceTable from '../../components/service/ServiceTable.astro';
+---
+
+<ServicePage
+  name="Tally Integration"
+  seoTitle="Tally Integration for ERP, CRM & APIs | Compacct"
+  description="Automate voucher and master data transfer from ERP or business apps to Tally. Build custom Tally-to-CRM workflows and AI access through MCP with Iconwizard."
+  h1="Tally Integration for ERP, CRM and Business Applications"
+  tagline="Enter transactions once. Let your systems carry them through to accounts."
+  intro={[
+    'Your team raises a sales invoice in the ERP. The dispatch team works from that invoice, but accounts still has to enter it in Tally. When the invoice includes stock items, service charges or tax adjustments, even a small difference can mean more work at month-end.',
+    'Iconwizard builds automated Tally integrations that transfer approved transactions from Compacct ERP and other business applications into Tally. We map the information your accounts team needs, automate the transfer on a schedule, and report which documents were accepted and which need attention. We can also build Tally-to-CRM integrations and custom MCP tools for AI assistants that need access to approved accounting information.',
+  ]}
+  primary="Discuss Your Tally Integration"
+  secondary={{ label: 'See the Lalbaba Rice Example', href: '#lalbaba-rice' }}
+  image="tally-integration-hero"
+  alt="SQL and ERP connect to Tally through an integration bridge with a separate MCP connection."
+  cta={{
+    title: 'Start with the transaction your team enters twice',
+    text: 'Tell us where the transaction begins, how it reaches Tally today, and which ledger or report your accounts team uses to check it. We’ll help define the first automated workflow and the reconciliation needed to put it into use.',
+  }}
+>
+  <ServiceSection>
+    <h2>What can you integrate with Tally?</h2>
+    <ServiceTable
+      head={['Workflow', 'What the integration can do']}
+      rows={[
+        ['Sales and purchase invoices', 'Transfer approved invoices with items, services, party ledgers, tax entries, narration and references.'],
+        ['Accounting vouchers', 'Transfer receipt, payment, journal and contra vouchers with their ledger allocations and references.'],
+        ['Credit and debit notes', 'Carry across sales returns, purchase returns and agreed adjustments with the appropriate ledger and inventory treatment.'],
+        ['Stock journals', 'Transfer selected inventory movements when Tally is part of the stock-accounting process.'],
+        ['Accounting and stock masters', 'Synchronise selected groups, ledgers, stock items and units in the agreed direction.'],
+        ['CRM and collections', 'Bring selected balances, receipts and overdue invoice information from Tally into a CRM.'],
+      ]}
+    />
+    <p>We define the integration around your Tally company, voucher types and accounting rules. An invoice can contain both goods and a service charge. The goods need stock entries, while the service charge needs an accounting entry. We map them separately and validate the ledger postings so neither amount is counted twice.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How automated transfer works</h2>
+    <ol>
+      <li><strong>A transaction becomes ready.</strong> The source application makes the approved document available to the bridge.</li>
+      <li><strong>The bridge prepares the voucher.</strong> It applies company, voucher, ledger, stock and tax mappings. A document can be held if a required master is missing.</li>
+      <li><strong>Tally processes the import.</strong> The bridge checks the response, including exceptions reported without a standard error count.</li>
+      <li><strong>The outcome goes back to the source.</strong> Accounts can distinguish accepted vouchers from those awaiting a master or rejected by Tally. We agree how retries and existing voucher references are handled before enabling the schedule.</li>
+    </ol>
+    <p>Once configured, routine transfers run on schedule while the bridge is running and the relevant Tally company is available. Accounts can focus on exceptions and reconciliation.</p>
+  </ServiceSection>
+
+  <ServiceSection id="lalbaba-rice">
+    <h2>Implementation example — Compacct Tally Bridge for Lalbaba Rice</h2>
+    <p>Iconwizard developed an automated bridge between Compacct ERP and Tally for Lalbaba Rice. Once configured, the bridge runs on a schedule, sends eligible transactions to the relevant Tally company, and reports the import outcome back to Compacct ERP.</p>
+    <p>The bridge handles sales and purchase invoices, receipt and payment vouchers, journal and contra vouchers, stock journals, and credit and debit notes. It also synchronises selected accounting and stock masters. When a voucher depends on a missing master, the bridge can hold it for review or retry.</p>
+    <p>The integration accounts for practical cases such as invoices containing both stock items and service charges. Each line follows its own accounting treatment, and the import status helps the accounts team identify documents that need attention.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Connect Tally to your CRM</h2>
+    <p>A salesperson preparing for a customer call may need to know the outstanding amount, which invoices are overdue, and whether a recent receipt has been recorded. A custom Tally-to-CRM integration can bring those details into the customer record.</p>
+    <p>We agree which system owns each field. Tally can remain the source for balances and receipts while the CRM owns contacts, follow-up notes and opportunities. The integration can map party ledgers to CRM accounts, refresh the agreed fields on a schedule and flag unmatched records for review.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Give AI assistants approved access to Tally through MCP</h2>
+    <p>Iconwizard can build a custom Model Context Protocol (MCP) integration for Tally. A compatible assistant can call tools that retrieve approved accounting information through the agreed interface or a reporting store synchronised from Tally.</p>
+    <ServiceTable
+      head={['A question your team could ask', 'What the tool can retrieve']}
+      rows={[
+        ['Which customers have invoices overdue by more than 60 days?', 'An ageing report for the permitted company and date.'],
+        ['Has this customer’s latest payment been recorded?', 'Matching receipts and references for the selected customer and period.'],
+        ['Which ERP invoices haven’t reached Tally?', 'Bridge status records showing pending documents, exceptions and failed imports.'],
+        ['Why do ERP and Tally sales totals differ?', 'Comparable totals and document-level differences for review.'],
+      ]}
+    />
+    <p>A read-only pilot is a practical starting point. We define the companies, periods and reports the assistant can access and return references where available. If later phases include actions, we agree what the assistant can prepare, who can authorise it, and how the result is verified.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How we roll out your integration</h2>
+    <ol>
+      <li>Select a company and a transaction type.</li>
+      <li>Agree the master, voucher, ledger, tax and reference mappings.</li>
+      <li>Run a pilot with routine transactions and exceptions, including missing masters and mixed item and service lines.</li>
+      <li>Reconcile voucher counts, ledger balances, taxes and inventory effects where applicable.</li>
+      <li>Enable the schedule and agree who reviews rejected documents and handles retries.</li>
+    </ol>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Frequently asked questions</h2>
+    <h3>Can you integrate Tally with an application other than Compacct ERP?</h3>
+    <p>Yes. We assess whether the source can provide data through an API, an approved database connection or a structured export. The mappings and transfer schedule depend on the available data and Tally configuration.</p>
+    <h3>Can accounts see which documents failed or are still pending?</h3>
+    <p>Yes. The workflow can report successful imports, pending documents and exceptions. Where Tally returns a usable reason, we can surface it for the accounts team.</p>
+    <h3>Can we start with Tally-to-CRM or reporting only?</h3>
+    <p>Yes. A first phase can focus on customer balances and collections in a CRM, or on approved read-only accounting reports through MCP.</p>
+  </ServiceSection>
+</ServicePage>

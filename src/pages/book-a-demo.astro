@@ -4,11 +4,9 @@ import Calendly from '../components/Calendly.astro';
 import PageHero from '../components/PageHero.astro';
 import ModulesWheel from '../components/art/ModulesWheel.astro';
 import ClientLogo from '../components/art/ClientLogo.astro';
-import { stories, products as allProducts } from '../data/site';
-import { caseStudies } from '../lib/content';
+import { stories, products as allProducts, clientWall } from '../data/site';
 
 const erp = allProducts.find((p) => p.slug === 'compacct-erp')!;
-const clients = Object.values(caseStudies).map((c) => ({ slug: c.slug, name: c.name }));
 
 const products = allProducts.map((p) => ({ name: p.name, href: `/${p.slug}/`, text: p.text }));
 const benefits = ['Customer and supplier management', 'Management visibility', 'Connected workflows', 'Multi-location access', 'Configurable modules', 'Structured implementation', 'Operational control', 'Multi-branch reporting'];
@@ -54,6 +52,6 @@ const benefits = ['Customer and supplier management', 'Management visibility', '
 
   <section class="section wrap" style="padding-top:0">
     <h2 class="h2" style="margin-bottom:26px">Our Clients</h2>
-    <div class="logos">{clients.map((c) => <ClientLogo slug={c.slug} name={c.name} />)}</div>
+    <div class="logos">{clientWall.map((c) => <ClientLogo slug={c.slug} name={c.name} noLogo={c.noLogo} />)}</div>
   </section>
 </Base>

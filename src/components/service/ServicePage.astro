@@ -1,0 +1,55 @@
+---
+// Shared frame for a service page: metadata, breadcrumb hero, body sections and closing call to action.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../PageHero.astro';
+import Cta from '../Cta.astro';
+
+interface Props {
+  name: string;
+  seoTitle: string;
+  description: string;
+  h1: string;
+  tagline: string;
+  intro: string[];
+  primary: string;
+  secondary: { label: string; href: string };
+  /** File name in public/images, without the "-800.webp" style ending */
+  image: string;
+  alt: string;
+  cta: { title: string; text: string };
+}
+const { name, seoTitle, description, h1, tagline, intro, primary, secondary, image, alt, cta } = Astro.props;
+const img = `/images/${image}`;
+---
+
+<Base title={name} seoTitle={seoTitle} description={description} image={`${img}-social.jpg`} imageAlt={alt}>
+  <PageHero title={h1} crumbs={[{ label: 'Services' }, { label: name }]}>
+    <p slot="before" class="eyebrow">{name}</p>
+    <Fragment slot="after-lead">
+      <p class="svc-tagline">{tagline}</p>
+      {intro.map((p) => <p class="page-hero__lead">{p}</p>)}
+    </Fragment>
+    <a class="btn btn--navy btn--lg" href="/contact-us/">{primary}</a>
+    <a class="btn btn--ghost btn--lg" href={secondary.href}>{secondary.label}</a>
+    <img
+      slot="image"
+      class="svc-hero-img"
+      src={`${img}-1280.webp`}
+      srcset={`${img}-800.webp 800w, ${img}-1280.webp 1280w`}
+      sizes="(max-width: 980px) calc(100vw - 40px), 600px"
+      width="1280"
+      height="720"
+      alt={alt}
+      fetchpriority="high"
+      decoding="async"
+    />
+  </PageHero>
+
+  <div class="svc-body">
+    <slot />
+  </div>
+
+  <div class="svc-cta">
+    <Cta title={cta.title} text={cta.text} button={primary} href="/contact-us/" demo={false} />
+  </div>
+</Base>

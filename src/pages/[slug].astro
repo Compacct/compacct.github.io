@@ -88,7 +88,7 @@ const blockKinds: Record<string, string[]> = {
             <div class="stack-lg" style="flex:1 1 460px;gap:18px"><h2 class="h2" style="font-size:clamp(26px,2.8vw,36px)">{b.title}</h2><p class="lead-text" style="font-size:16px">{b.text}</p></div>
             {product.slug === 'compacct-crm' && i === 0
               ? <Lottie name="crm-pipeline" label="Animation: customer enquiries moving through a CRM pipeline from lead to follow-up, quote and won" still={250} tint={b.tint} style="flex:1 1 440px" />
-              : <Art kind={blockKinds[product.slug]?.[i % 4] ?? 'article'} seed={b.title} tint={b.tint} style="flex:1 1 440px;min-height:340px;border-radius:18px" />}
+              : <Art kind={blockKinds[product.slug]?.[i % 4] ?? 'article'} seed={b.title} tint={b.tint} class="art--fit" style="flex:1 1 440px;min-height:340px;border-radius:18px" />}
           </div>
         ))}
       </section>
@@ -128,7 +128,7 @@ const blockKinds: Record<string, string[]> = {
               <>
                 {b.t === 'h' && <h2>{b.text}</h2>}
                 {b.t === 'html' && <Fragment set:html={b.html} />}
-                {i === 0 && <Art kind={slug} tint="#e2f4ff" style="height:300px;border-radius:18px;margin-block:24px" />}
+                {i === 0 && <Art kind={slug} tint="#e2f4ff" class="art--fit" style="height:300px;border-radius:18px;margin-block:24px" />}
               </>
             ))}
           </article>
@@ -173,7 +173,6 @@ const blockKinds: Record<string, string[]> = {
         <div class="page-hero__shapes" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
         <div class="wrap page-hero__grid" style="max-width:1180px">
           <div class="page-hero__copy up" style="max-width:none">
-            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blogs/">Blogs</a> / <strong>Article</strong></nav>
             <div class="article-meta">{post.categories.map((c) => <span class="tag">{c}</span>)}<time datetime={post.date}>{formatDate(post.date)}</time></div>
             <h1>{post.title}</h1>
           </div>
@@ -186,7 +185,7 @@ const blockKinds: Record<string, string[]> = {
             <nav class="split__aside toc" aria-label="In this article" style="flex-basis:240px"><strong>IN THIS ARTICLE</strong>{toc.map((t) => <a href={`#${t.id}`}>{t.text}</a>)}</nav>
           )}
           <article class="split__main prose prose--article" style="flex-basis:560px">
-            <Art kind="article" seed={slug} tint="#dcebff" style="height:360px;border-radius:18px;margin-bottom:28px" />
+            <Art kind="article" seed={slug} tint="#dcebff" class="art--fit" style="height:360px;border-radius:18px;margin-bottom:28px" />
             <Fragment set:html={postHtml} />
           </article>
         </div>

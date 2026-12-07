@@ -1,0 +1,72 @@
+---
+import ServicePage from '../../components/service/ServicePage.astro';
+import ServiceSection from '../../components/service/ServiceSection.astro';
+import ServiceTable from '../../components/service/ServiceTable.astro';
+---
+
+<ServicePage
+  name="Workplace AI"
+  seoTitle="Workplace AI Implementation Services | Compacct"
+  description="Bring AI into everyday office workflows with Iconwizard. Our engineers work with your team to pilot and deploy AI assistants and automation using Microsoft Azure."
+  h1="Workplace AI for Everyday Business Operations"
+  tagline="Bring AI into the way your teams already work."
+  intro={[
+    'Your accounts team re-enters details from invoices. Your sales managers pull figures from several reports before a review. New employees ask colleagues where to find the latest policy or procedure. These are good places to start with workplace AI because the work is familiar, repetitive, and easy to measure.',
+    'Iconwizard helps businesses put AI to work in accounts, sales, operations, HR and customer support. Our engineers can visit your office, work alongside your staff, and build a pilot around a real task. Once your team is comfortable with the results, we integrate the workflow with the systems you already use and help staff adopt it.',
+  ]}
+  primary="Discuss Your Workplace AI Project"
+  secondary={{ label: 'Explore Use Cases', href: '#workplace-ai-use-cases' }}
+  image="workplace-ai-hero"
+  alt="An on-site engineer and office staff reviewing an AI-assisted workflow together."
+  cta={{
+    title: 'Start with one task your team repeats every week',
+    text: 'Tell us which task takes time, where the information comes from, and who reviews the result. We’ll help you identify a pilot and agree on how to measure whether it works.',
+  }}
+>
+  <ServiceSection id="workplace-ai-use-cases">
+    <h2>Where workplace AI can help</h2>
+    <ServiceTable
+      head={['Business team', 'What we can build', 'How your team uses it']}
+      rows={[
+        ['Accounts and purchase', 'An invoice review assistant', 'Extract supplier details, invoice numbers and line items from PDFs or scans. Show the original alongside the extracted fields so staff can check exceptions before posting.'],
+        ['Sales and management', 'A reporting assistant linked to approved business reports', 'Ask which branches fell below target or how franchise sales changed since last month. See the figures and their source report before acting.'],
+        ['Operations and dispatch', 'A daily summary of pending work', 'Bring together dispatches due, stock shortages and orders waiting for approval. Give managers a list of exceptions to investigate with links to the underlying records.'],
+        ['HR and administration', 'An internal policy and procedure assistant', 'Ask how to submit an expense claim or request leave. Get an answer with a link to the relevant approved policy.'],
+        ['Customer support', 'A ticket summarisation and reply-drafting assistant', 'Summarise the issue and previous correspondence, find a relevant procedure, and prepare a draft for the support team to review.'],
+      ]}
+    />
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Work directly with an engineer who understands the workflow</h2>
+    <p>Our forward-deployed engineering approach starts with the people doing the work. An Iconwizard engineer can visit your premises, sit with the team, and follow the process from the first document or request through to the final approval. That helps us identify where AI can save time and where existing rules and staff judgement should guide the outcome.</p>
+    <p>For example, an accounts team may spend more time resolving supplier-name variations and purchase-order mismatches than typing invoice details. In that case, the pilot can focus on flagging mismatches and presenting the right documents together, so staff can resolve them faster.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Build on Microsoft Azure where it fits</h2>
+    <p>We choose the tools based on the task, the data your team can make available, and your expected usage. <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice">Azure Document Intelligence</a> can extract fields and line items from supported invoices. An internal knowledge assistant can retrieve relevant passages from approved company documents and show the source with its answer. Where current operational data is needed, we can connect to approved ERP reports or APIs, including through <a href="/services/mcp-integration/">custom Model Context Protocol (MCP) tools</a> where appropriate.</p>
+    <p>We agree on which data sources the assistant can use and who can access them. For workflows involving financial postings, payment approvals or external messages, staff can review the proposed action before it is carried out.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How we roll out workplace AI</h2>
+    <ol>
+      <li><strong>Select a workflow.</strong> Meet the team, observe the task, and agree on a measurable goal, such as the time spent reviewing an invoice or preparing a daily report.</li>
+      <li><strong>Build a pilot.</strong> Use approved sample data and test common cases alongside exceptions, such as missing fields, unclear documents or inconsistent records.</li>
+      <li><strong>Review results with users.</strong> Compare the pilot with the current process. Check accuracy, review effort and operating cost before deciding whether to expand it.</li>
+      <li><strong>Integrate and train.</strong> Connect the approved systems, configure access and review steps, and show employees how to use the workflow and handle exceptions.</li>
+      <li><strong>Measure and expand.</strong> Track adoption and results after launch. Use what the team learns to choose the next workflow or department.</li>
+    </ol>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Frequently asked questions</h2>
+    <h3>Can we start with one department?</h3>
+    <p>Yes. We can pilot a single workflow with a small group, such as invoice review in accounts or policy search in HR. The pilot gives you a baseline for deciding whether a wider rollout makes sense.</p>
+    <h3>Can Workplace AI work with our existing ERP?</h3>
+    <p>Yes, where approved reports, APIs or other supported access methods are available. We assess what the assistant needs and how it can retrieve that information with the right permissions.</p>
+    <h3>Can your engineers work from our office?</h3>
+    <p>Yes. On-site engagement can be included for discovery, pilot testing and staff training. We agree on the working arrangement and deployment environment as part of the project scope.</p>
+  </ServiceSection>
+</ServicePage>

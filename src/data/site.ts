@@ -107,11 +107,23 @@ export const industryGroups: IndustryGroup[] = [
 export const mainNav = [
   { label: 'Home', href: '/' },
   { label: 'Solutions', href: '/compacct-erp/', menu: 'solutions' as const },
+  { label: 'Services', href: '/services/application-modernization/', menu: 'services' as const },
   { label: 'Industries', href: '/retail-industry/', menu: 'industries' as const },
   { label: 'Our Story', href: '/about-us/', menu: 'story' as const },
   { label: 'Blogs', href: '/blogs/' },
   { label: 'Career', href: '/career/' },
   { label: 'Contact Us', href: '/contact-us/' },
+];
+
+// Services menu, in the order given. Each has a page at /services/<slug>/.
+export const services = [
+  { slug: 'application-modernization', name: 'Application Modernization', icon: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5' },
+  { slug: 'data-migration', name: 'Data Migration', icon: 'M4 6c0-1.7 2-3 5-3s5 1.3 5 3-2 3-5 3-5-1.3-5-3Zm0 0v9c0 1.7 2 3 5 3M14 6v4M13 16h8M18 13l3 3-3 3' },
+  { slug: 'workplace-ai', name: 'Workplace AI', icon: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM19 3v4M17 5h4' },
+  { slug: 'mcp-integration', name: 'MCP Integration', icon: 'M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0ZM12 17v4' },
+  { slug: 'tally-integration', name: 'Tally Integration', icon: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2ZM9 9h6M9 13h6' },
+  { slug: 'payment-automation', name: 'Payment Automation', icon: 'M3 6h18v12H3zM3 10h18M7 15h4' },
+  { slug: 'business-dashboards', name: 'Business Dashboards', icon: 'M4 4h16v16H4zM8 16v-4M12 16V8M16 16v-6' },
 ];
 
 export const storyLinks = [
@@ -171,6 +183,41 @@ export const stories: Story[] = [
     modules: ['Clinic & Patient Management', 'Material Management', 'Sales & Distribution Management', 'Financial Management', 'After-Sales Support'],
     metrics: [{ v: '2019', l: 'Compacct ERP implemented' }, { v: '50,000+', l: 'happy customers across India' }, { v: '25+', l: 'years in hearing care' }],
   },
+];
+
+// "Our clients" logo wall (home and Book A Demo). The order is set by the business: four per row.
+// A logo is read from public/clients/<slug>.webp; use `noLogo` to show the name until a file is supplied.
+// Tiles link to /works/<slug>/ when a case study exists for that slug.
+export const clientWall: { slug: string; name: string; noLogo?: boolean }[] = [
+  { slug: 'hearing-plus', name: 'Hearing Plus' },
+  { slug: 'c-c-saha-ltd', name: 'C. C. Saha Ltd' },
+  { slug: 'meenakshi-speech-hearing-clinics', name: 'Meenakshi Speech & Hearing Clinics' },
+  { slug: 'mandke-hearing-services', name: 'Mandke Hearing Services' },
+
+  { slug: 'lalbaba-rice', name: 'Lalbaba Rice' },
+  { slug: 'micl', name: 'MICL' },
+  { slug: 'royale-elevators', name: 'Royale Elevators' },
+  { slug: 'shimna-engineering', name: 'Shimna Engineering' },
+
+  { slug: 'kookie-jar', name: 'Kookie Jar' },
+  { slug: 'kathleen-confectioners', name: 'Kathleen Confectioners' },
+  { slug: 'kreamz', name: 'Kreamz' },
+  { slug: 'krazy-for-chocolates', name: 'Krazy For Chocolates' },
+
+  { slug: 'urban-money', name: 'Urban Money' },
+  { slug: 'air-chef', name: 'Air Chef' },
+  { slug: 'affidabile-healthcare', name: 'Affidabile Healthcare' },
+  { slug: 'joy-of-hearing', name: 'Joy of Hearing' },
+
+  { slug: 'espy-protection', name: 'Espy Protection' },
+  { slug: 'diagraph-impex', name: 'Diagraph Impex' },
+  { slug: 'dr-pauls', name: 'Dr. Paul’s' },
+  { slug: 'indian-institute-of-metals', name: 'Indian Institute of Metals' },
+
+  { slug: 'b-n-exports-uses-compacct-erp-compacct-crm-software', name: 'B. N. Exports' },
+  { slug: 'ashika-group', name: 'Ashika Group' },
+  { slug: 'plantex-agro', name: 'Plantex Agro' },
+  { slug: 'interact-texlabels', name: 'Interact Texlabels' },
 ];
 
 export const partners = ['AWS Public Sector', 'Microsoft Azure', 'Route Mobile', 'Masters India', 'Razorpay', 'Matrix Telecom', 'Pine Labs'];

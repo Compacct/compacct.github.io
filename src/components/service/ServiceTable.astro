@@ -1,0 +1,25 @@
+---
+// Semantic table: the first cell of each row is its header. On phones every row becomes a card.
+// Roles are written out because changing `display` can otherwise drop table meaning for screen readers.
+interface Props {
+  head: string[];
+  rows: string[][];
+  /** Optional links for row headers, keyed by the header text */
+  links?: Record<string, string>;
+}
+const { head, rows, links = {} } = Astro.props;
+---
+
+<table class="svc-table" role="table">
+  <thead role="rowgroup">
+    <tr role="row">{head.map((h) => <th scope="col" role="columnheader">{h}</th>)}</tr>
+  </thead>
+  <tbody role="rowgroup">
+    {rows.map(([first, ...rest]) => (
+      <tr role="row">
+        <th scope="row" role="rowheader">{links[first] ? <a href={links[first]}>{first}</a> : first}</th>
+        {rest.map((cell, i) => <td role="cell" data-label={head[i + 1]}>{cell}</td>)}
+      </tr>
+    ))}
+  </tbody>
+</table>

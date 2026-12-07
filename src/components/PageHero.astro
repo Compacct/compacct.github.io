@@ -1,6 +1,7 @@
 ---
 interface Props {
   title: string;
+  /** Page path for the hidden search-engine breadcrumb data; no breadcrumb is shown on the page */
   crumbs: { label: string; href?: string }[];
   lead?: string;
   /** Placeholder label for the framed image on the right (omit for a simple hero) */
@@ -19,15 +20,13 @@ const ld = JSON.stringify(breadcrumbLd(crumbs, Astro.url.pathname));
   <div class="page-hero__shapes" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
   <div class="wrap page-hero__grid">
     <div class="page-hero__copy up">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        {crumbs.map((c, i) => (<> / {c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <strong>{c.label}</strong>}</>))}
-      </nav>
       <slot name="before" />
       <h1 id="page-title">{title}</h1>
       {lead && <p class="page-hero__lead">{lead}</p>}
+      <slot name="after-lead" />
       <div class="page-hero__actions"><slot /></div>
     </div>
+    {Astro.slots.has('image') && <div class="page-hero__media up" style="animation-delay:.2s"><slot name="image" /></div>}
     {media && (
       <div class="page-hero__media up" style="animation-delay:.2s">
         <div class="glass"><Art kind={art} /></div>
