@@ -1,0 +1,76 @@
+---
+import ServicePage from '../../components/service/ServicePage.astro';
+import ServiceSection from '../../components/service/ServiceSection.astro';
+import ServiceTable from '../../components/service/ServiceTable.astro';
+---
+
+<ServicePage
+  name="Payment Automation"
+  seoTitle="Payment Gateway Integration & Payout Automation | Compacct"
+  description="Automate web and mobile payment collections, payment links, and vendor payouts. Iconwizard integrates payment gateways, RazorpayX, and direct bank APIs."
+  h1="Payment Automation for Collections and Business Payouts"
+  tagline="Connect both sides of your payment workflow to the systems your team already uses."
+  intro={[
+    'Customers pay through your website, mobile app or a payment link. Your finance team pays suppliers, reimburses employees and handles other business disbursements. In both cases, someone needs to know which invoice, bill or request the payment belongs to, whether it went through, and what to do when it’s still pending.',
+    'Iconwizard builds payment gateway integrations and outbound payment automation for ERP, CRM, websites and mobile apps. We connect customer collections to the original order or invoice and route approved business payouts through the configured provider or bank. Your team can track the outcome from the application where the payment started.',
+  ]}
+  primary="Discuss Your Payment Integration"
+  secondary={{ label: 'Explore Collection and Payout Workflows', href: '#collection-workflows' }}
+  image="payment-automation-hero"
+  alt="Web, mobile, and payment-link collections flow into an ERP, which routes approved payouts through a bank to vendors and employees."
+  cta={{
+    title: 'Start with one payment workflow',
+    text: 'Tell us where the payment starts, how it’s approved or collected today, and what finance needs to see at the end. We’ll help you define the first integration, whether that’s web checkout, mobile payments, payment links, vendor payouts or a direct bank connection.',
+  }}
+>
+  <ServiceSection id="collection-workflows">
+    <h2>Accept payments on the web, in mobile apps and through payment links</h2>
+    <p>We’ve implemented payment integrations with <strong>Razorpay, Cashfree, PayU, Paytm and HDFC Bank</strong>. Across these projects, we’ve built website checkout, mobile SDK integrations and payment-link workflows. The available channels and payment methods depend on the provider and the account setup.</p>
+    <ServiceTable
+      head={['Collection channel', 'What we can implement']}
+      rows={[
+        ['Website checkout', 'Connect checkout to a website order, invoice or booking. Create the payment request from the source application and update the associated record after the backend verifies the outcome.'],
+        ['Mobile app payments', 'Integrate a supported payment SDK into your mobile app. Link the payment to the customer’s order or account and handle cases such as cancellation, retries and payments confirmed after the customer closes the app.'],
+        ['Payment links', 'Generate a link from an invoice, order or collection request and share it through your existing customer communication workflow. Match the payment back to the original record once it’s confirmed.'],
+        ['Payment status and reconciliation', 'Record the provider reference, amount and status. Use provider notifications or status checks to confirm the result and flag differences between customer payments and settlement records for review.'],
+      ]}
+    />
+    <p>For example, a collections executive can generate a payment link against an overdue invoice directly from the CRM. Once the backend confirms payment, the result can appear against the invoice and customer record. The executive can see which follow-ups still need attention.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Automate vendor, employee and other outbound payments</h2>
+    <p>We’ve implemented outward payments through <strong>RazorpayX</strong> for vendors and other business disbursements. We’ve also implemented a <strong>direct DBS Bank integration</strong> for outbound payments. We can evaluate these options against your banking setup, approvals and reporting needs. <a href="https://razorpay.com/x/payouts_x/">RazorpayX Payouts</a> supports API-initiated payouts and provides approval and status capabilities that can be incorporated into the workflow.</p>
+    <ServiceTable
+      head={['Payout workflow', 'How automation can help']}
+      rows={[
+        ['Vendor payments', 'Start from an approved supplier bill or payment batch. Send the payout through the configured channel and link the result to the supplier and bill references.'],
+        ['Employee payments', 'Process approved reimbursements, expense claims or advances. Give finance a view of what was submitted, processed or flagged for review.'],
+        ['Other business disbursements', 'Build a workflow for partner payments or other approved transfers, with the references and approval steps your team needs.'],
+        ['Direct bank integration', 'Connect eligible payment workflows directly to the bank APIs enabled for your organisation. Carry bank references and status back to the source application.'],
+      ]}
+    />
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How an approved payout moves from ERP to the bank</h2>
+    <ol>
+      <li><strong>Create the payment request.</strong> Start with a supplier bill, expense claim or other approved amount. Capture the beneficiary, amount and source document reference.</li>
+      <li><strong>Apply your approval workflow.</strong> Route the request to the right people and confirm the beneficiary details before submission, according to your process.</li>
+      <li><strong>Submit through the configured channel.</strong> Send the approved request through RazorpayX or a direct bank integration. Use a unique reference to identify repeated submissions and help prevent duplicate payouts.</li>
+      <li><strong>Track the outcome.</strong> Keep submitted and processing payments visible until the provider or bank confirms the final result. If the status is unclear, check the original request before retrying.</li>
+      <li><strong>Reconcile and close.</strong> Match the confirmed payout and available bank reference to the ERP bill or payment request. Route unresolved differences, failed transfers and reversals to finance.</li>
+    </ol>
+    <p>For example, finance can approve a batch of supplier bills in the ERP and see the outcome against each bill. If most payouts complete and one remains pending, the team can investigate that payment using its original reference while the rest of the batch is reconciled.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Frequently asked questions</h2>
+    <h3>Can you integrate with the payment gateway or bank we already use?</h3>
+    <p>Yes. We review your existing provider account, enabled APIs and collection or payout requirements. The integration can start with one channel or workflow and expand as needed.</p>
+    <h3>Can customer collections and vendor payouts run from the same ERP?</h3>
+    <p>Yes. The ERP can show both flows against their respective records. Customer collections can be linked to orders and receivables, while outbound payments can be linked to supplier bills, expense claims and approvals.</p>
+    <h3>Can finance keep its existing approval process?</h3>
+    <p>Yes. We can retain the approval steps your finance team already follows and automate the work that comes after approval, including submission, status updates and reconciliation.</p>
+  </ServiceSection>
+</ServicePage>

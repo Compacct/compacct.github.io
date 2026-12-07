@@ -20,7 +20,7 @@ const c = caseStudies[slug];
   <section class="section wrap">
     <div class="split">
       <article class="split__main prose prose--article" style="font-size:17px">
-        <Art kind="article" seed={c.slug} tint="#dcebff" style="height:360px;border-radius:18px;margin-bottom:28px" />
+        <Art kind="article" seed={c.slug} tint="#dcebff" class="art--fit" style="height:360px;border-radius:18px;margin-bottom:28px" />
         {c.article.map((b) => b.t === 'html' && <Fragment set:html={b.html} />)}
         {c.modules && c.modules.length > 0 && (
           <>

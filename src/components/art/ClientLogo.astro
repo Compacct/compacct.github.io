@@ -1,6 +1,9 @@
 ---
-// A client's own logo (from the old compacct.cloud site), shown on a clean white tile.
-interface Props { slug: string; name: string; class?: string; style?: string }
-const { slug, name, class: cls = '', style = '' } = Astro.props;
+// A client's own logo (from the old compacct.cloud site or the client's website), shown on a clean white tile.
+// With `noLogo`, the client's name is shown as text instead.
+interface Props { slug: string; name: string; class?: string; style?: string; noLogo?: boolean }
+const { slug, name, class: cls = '', style = '', noLogo = false } = Astro.props;
 ---
-<div class:list={['clogo', cls]} style={style}><img src={`/clients/${slug}.webp`} alt={`${name} logo`} loading="lazy" decoding="async" /></div>
+<div class:list={['clogo', cls]} style={style}>{noLogo
+  ? <span class="clogo__name">{name}</span>
+  : <img src={`/clients/${slug}.webp`} alt={`${name} logo`} loading="lazy" decoding="async" />}</div>

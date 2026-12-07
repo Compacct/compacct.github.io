@@ -1,0 +1,110 @@
+---
+import ServicePage from '../../components/service/ServicePage.astro';
+import ServiceSection from '../../components/service/ServiceSection.astro';
+import ServiceTable from '../../components/service/ServiceTable.astro';
+
+const related = [
+  ['MCP Integration', '/services/mcp-integration/'],
+  ['Workplace AI', '/services/workplace-ai/'],
+  ['Tally Integration', '/services/tally-integration/'],
+  ['Payment Automation', '/services/payment-automation/'],
+  ['Data Migration', '/services/data-migration/'],
+];
+---
+
+<ServicePage
+  name="Business Dashboards"
+  seoTitle="Business Dashboard Development for ERP, Sales & Finance | Compacct"
+  description="Build custom business dashboards for sales, inventory, finance and operations. Connect ERP, Tally and SQL data, with AI-assisted development and MCP reporting."
+  h1="Custom Business Dashboards for Sales, Inventory and Finance"
+  tagline="Give every team a clear view of what changed, what needs attention, and which records to check."
+  intro={[
+    'A sales head needs to know which franchisees are falling behind. A production manager needs to see which orders are at risk because stock or incoming supply is short. A finance controller needs to know which customers are overdue and which receipts are still unallocated. When those answers sit in different systems or spreadsheets, even a routine review starts with hours of preparation.',
+    'Iconwizard builds custom business dashboards that bring approved data from ERP, CRM, Tally, databases and other business applications into a view designed around the decisions your team makes. Start with a management summary, drill into the branch or account behind a number, and open the underlying report or transaction when you need to investigate. We can also connect approved dashboard metrics to an AI assistant through Model Context Protocol (MCP), so authorised users can ask follow-up questions in plain language.',
+  ]}
+  primary="Discuss Your Dashboard Project"
+  secondary={{ label: 'Explore Dashboard Examples', href: '#dashboard-examples' }}
+  image="business-dashboards-hero"
+  alt="A dashboard showing sales trends, inventory and receivables, connected to business data sources and an AI assistant."
+  cta={{
+    title: 'Start with the review your team runs every week',
+    text: 'Bring a current report, spreadsheet or list of questions from your sales, operations or finance review. We’ll help you turn it into a dashboard brief with agreed metrics, data sources and a first view your team can test.',
+  }}
+>
+  <ServiceSection>
+    <h2>Dashboards built around your business decisions</h2>
+    <ServiceTable
+      head={['Dashboard', 'What it can show', 'What your team can do with it']}
+      rows={[
+        ['Sales and franchise performance', 'Gross sales, returns, net sales, target achievement and average daily sales by outlet, franchisee, area manager or product', 'See whether a sales decline is concentrated in a few stores, driven by returns, or explained by fewer trading days.'],
+        ['Inventory and expiry', 'Available stock, stock in transit, slow-moving items and batches approaching expiry by warehouse or location', 'Decide what to replenish, transfer, or review before stock becomes unavailable or expires.'],
+        ['Production and fulfilment', 'Orders in hand, finished goods, stock at contract manufacturers, pending purchase orders and shipments due', 'Spot orders that may miss their dispatch date and see whether the issue is stock, production or incoming supply.'],
+        ['Receivables and collections', 'Customer ageing, overdue invoices, receipts, unallocated amounts and collection trends', 'Prioritise follow-ups and trace a customer balance to the invoices and receipts behind it.'],
+        ['Finance and payment operations', 'Payables, approved payouts, pending transfers, failed payments and reconciliation exceptions', 'Separate items ready for action from items waiting on approval, confirmation or investigation.'],
+        ['Management overview', 'Agreed key metrics across sales, stock, cash flow and operations, with trends and exceptions', 'Run a review from the same figures each week and assign follow-ups to the right team.'],
+      ]}
+    />
+  </ServiceSection>
+
+  <ServiceSection id="dashboard-examples">
+    <h2>What a useful dashboard lets you do</h2>
+    <h3>Find the reason a region missed its sales target</h3>
+    <p>An area sales manager opens the sales dashboard and sees that net sales are down against the prior period. They compare average daily sales, so a shorter trading period is visible in the analysis. They drill down from region to franchisee and check sales and returns separately. The review moves from “sales are down” to a concrete question about the outlets and product categories behind the change.</p>
+    <h3>See supply gaps before they become dispatch delays</h3>
+    <p>A planner selects a date range and sees what customers have ordered, what is ready to dispatch, what is at each contract manufacturer, and what is expected from open purchase orders. The dashboard shows which products have confirmed stock and which depend on expected supply. The planner can open the related orders to decide what to expedite or schedule next.</p>
+    <h3>Trace an overdue balance to the original documents</h3>
+    <p>A finance manager opens the receivables dashboard, selects an ageing bucket and drills into a customer. They can see outstanding invoices, allocated receipts, unallocated amounts and their references. The dashboard supports the follow-up conversation because the team can check how the balance was calculated and which documents are still open.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Use the same business rules in every report</h2>
+    <p>Two teams can use the phrase net sales and produce different figures by including different return dates, product categories or branches. Before we build, we agree on the definition, the data source, the reporting period and the filters. We capture the same details for measures such as stock availability, overdue receivables and target achievement.</p>
+    <p>The dashboard can show the last refresh time and the period covered. Where multiple systems are involved, we define which one owns each measure. For example, the ERP can supply orders and fulfilment status, while Tally can provide accounting balances and receipts, depending on the agreed setup. We reconcile the figures against approved source reports and test exceptions such as partial returns, cancelled documents and unallocated receipts before release.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How we use AI-assisted dashboard development</h2>
+    <p>We use AI during design and development to help turn business questions into dashboard layouts, draft queries and test cases, and explore alternative visualisations. Our engineers and business users review the results against the agreed definitions and actual source data.</p>
+    <p>For example, when designing a franchise sales dashboard, AI can help us draft ways to compare outlets, identify missing test cases and describe the logic behind average daily sales. The team then checks whether the denominator should be calendar days, trading days or days with recorded sales, and verifies the numbers against known periods. That decision is recorded so the chart, export and future AI answers all use the same measure.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Ask follow-up questions through MCP</h2>
+    <p>With a custom MCP integration, a compatible AI assistant can call approved reports or dashboard tools using inputs such as period, company, branch or account. The underlying system returns the figures, and the assistant can summarise them and point to the source view or records where available.</p>
+    <ServiceTable
+      head={['A manager could ask', 'What the assistant can retrieve']}
+      rows={[
+        ['“Which franchisees had the largest decline in average daily sales this month?”', 'An approved comparison by franchisee, with the period used, trading days and sales or returns breakdown.'],
+        ['“Which confirmed orders are at risk of missing dispatch this week?”', 'Orders due within the selected period, with available stock and expected supply shown separately.'],
+        ['“Why did this customer move into the over-60-days bucket?”', 'The underlying invoices, due dates and receipt allocations for that customer.'],
+        ['“Which approved payouts are still pending?”', 'The payment status, source voucher and provider or bank reference where available.'],
+      ]}
+    />
+    <p>We can begin with a read-only reporting pilot limited to the metrics and records users are authorised to see. If a question needs information outside that scope, the assistant can tell the user what it is missing. Teams can use the dashboard for recurring reviews and the assistant to investigate specific questions that come up between reviews.</p>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>How we design and deliver your dashboard</h2>
+    <ol>
+      <li><strong>Define the decision and the audience.</strong> Identify who will use the dashboard, what they need to decide, and how often the information must be updated.</li>
+      <li><strong>Agree on the measures.</strong> Document how each metric is calculated, which system supplies it, what filters apply, and which report or transaction users can open to verify it.</li>
+      <li><strong>Prototype one view.</strong> Start with a small set of KPIs, a trend and an exception list. Review the prototype with the people who will use it before expanding the scope.</li>
+      <li><strong>Connect the data and implement the dashboard.</strong> Build the agreed filters, drill-downs, refresh schedule and access rules. Add exports or MCP tools where the workflow calls for them.</li>
+      <li><strong>Reconcile and pilot.</strong> Compare results against trusted reports for representative branches and periods. Test missing data, returns, timing differences and users with different access permissions.</li>
+      <li><strong>Release and expand.</strong> Document how metrics are calculated, who owns them and where exceptions go. Add new views once the first one is in use.</li>
+    </ol>
+  </ServiceSection>
+
+  <ServiceSection>
+    <h2>Frequently asked questions</h2>
+    <h3>Can you build a dashboard for an application other than Compacct ERP?</h3>
+    <p>Yes. We assess how the source exposes data, such as through an API, an approved database connection, a report or a structured export. The available fields and refresh options determine what the dashboard can show.</p>
+    <h3>Can we combine Tally and ERP data on one dashboard?</h3>
+    <p>Yes, where approved data is available from each system. We agree how to match accounts or transactions and which system owns each figure. A management view can then combine operational activity from the ERP with selected receivables or accounting figures from Tally.</p>
+    <h3>Can managers see only their own branches or companies?</h3>
+    <p>Yes. We can design access around roles, companies, branches or other agreed boundaries. The same access rules should apply to dashboard views, exports and any connected MCP reporting tools.</p>
+    <h3>Do we need AI to use the dashboard?</h3>
+    <p>No. The dashboard works as a regular reporting interface. MCP is an optional way for authorised users to ask questions and retrieve approved figures from the same reports.</p>
+    <p class="svc-related"><strong>Related services:</strong> {related.map(([name, href]) => <a href={href}>{name}</a>)}</p>
+  </ServiceSection>
+</ServicePage>

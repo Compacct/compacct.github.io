@@ -1,0 +1,13 @@
+---
+// One readable-width section of a service page. Backgrounds alternate (see inner.css).
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+
+<section class="section" id={id}>
+  <div class="wrap">
+    <div class="prose svc-col">
+      <slot />
+    </div>
+  </div>
+</section>

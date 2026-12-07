@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+
+const img = '/images/application-modernization-azure';
+const alt = 'A legacy office application and server transitioning to a cloud-connected dashboard.';
+const steps = ['Document', 'Agree', 'Modernize', 'Test', 'Deploy'];
+---
+
+<Base
+  title="Application Modernization"
+  seoTitle="Application Modernization Services on Azure | Compacct"
+  description="Modernize legacy applications on Azure with Iconwizard. Preserve business rules, rebuild module by module, and test each release before deployment."
+  image={`${img}-social.jpg`}
+  imageAlt={alt}
+>
+  <PageHero title="Legacy Application Modernization on Azure" crumbs={[{ label: 'Services' }, { label: 'Application Modernization' }]}>
+    <p slot="before" class="eyebrow">Application Modernization</p>
+    <Fragment slot="after-lead">
+      <p class="svc-tagline">Move your legacy application to the cloud. Keep the business rules you rely on.</p>
+      <p class="page-hero__lead">Iconwizard helps businesses modernize legacy desktop and on-premises applications on Microsoft Azure. We document existing workflows and business rules, rebuild one module at a time, and test each release with your team before deployment.</p>
+    </Fragment>
+    <a class="btn btn--navy btn--lg" href="/contact-us/">Discuss Your Application</a>
+    <a class="btn btn--ghost btn--lg" href="#how-we-modernize">See How We Modernize</a>
+    <img
+      slot="image"
+      class="svc-hero-img"
+      src={`${img}-1280.webp`}
+      srcset={`${img}-800.webp 800w, ${img}-1280.webp 1280w`}
+      sizes="(max-width: 980px) calc(100vw - 40px), 600px"
+      width="1280"
+      height="720"
+      alt={alt}
+      fetchpriority="high"
+      decoding="async"
+    />
+  </PageHero>
+
+  <section class="section wrap">
+    <div class="prose svc-col am-col">
+      <h2>Why modernize your application?</h2>
+      <p>An application can still do its job and become increasingly difficult to run. A new branch may need a connection to the office server. A change to an approval rule may depend on the one person who understands the code. Teams may export data to Excel because the application cannot share it directly with another system. Even a small release can become a major event if there is no reliable way to test it or roll it back.</p>
+      <p>Modernization lets you address those problems in stages. You can make the application available through a browser, connect it to other systems through APIs, and introduce repeatable testing and deployment. Start with the part of the application where a change will make the most difference to your users.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="prose svc-col am-col">
+        <h2>What cloud-native modernization looks like on Azure</h2>
+        <p>We design the target application around how your business needs to run. On Microsoft Azure, that could mean a browser-based frontend, .NET APIs hosted on Azure App Service or Azure Functions, and Azure SQL for relational data. Background processing can handle imports, notifications and report generation. We choose the components based on your workload, integrations and operating budget.</p>
+        <p>The migration plan identifies which modules can be retained, which need to be adapted, and which need to be rebuilt. Where dependencies allow, a modernized module can run alongside the legacy application while your team validates it. That lets you schedule releases around business events such as month-end closing or inventory counts.</p>
+        <p>If the project also involves <a href="/services/data-migration/">migrating your existing databases and attachments</a>, we can plan that work alongside the application rollout.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="how-we-modernize">
+    <div class="prose svc-col am-col">
+      <h2>How we modernize your application</h2>
+      <ol class="am-strip">{steps.map((s) => <li>{s}</li>)}</ol>
+
+      <h3>1. Document the application as it works today</h3>
+      <p>We bring the approved source code into a private GitHub repository or work in your existing repository. Our engineers use custom AI-assisted analysis to trace how screens, APIs, reports and background jobs work together. With your approval, a Model Context Protocol (MCP) connection gives our analysis tools scoped, read-only access to database information needed for discovery, such as schemas, relationships and stored procedure definitions.</p>
+      <p>We review the findings with the people who use the application. That is often where an important exception surfaces, such as when a return should credit the customer without increasing available stock. We record the as-is workflows, rules, dependencies and open questions in GitHub alongside the source code, so the documentation can be reviewed and versioned.</p>
+
+      <h3>2. Agree on the target before rebuilding</h3>
+      <p>Together, we define the to-be application. For each module, we document what users will see, which rules must carry forward, what can be simplified, and what the business will check before accepting it. The plan also covers integrations, data reconciliation, release order and rollback.</p>
+      <p>For example, a cloud-based sales return screen can simplify how users find the original invoice. The acceptance criteria still specify how to calculate the credit, which ledger to post to and when stock should move.</p>
+
+      <h3>3. Modernize one module at a time</h3>
+      <p>Once the plan is approved, our engineers use AI-assisted development to help convert the frontend, APIs and backend code. They review each change against the approved business rules and capture the expected results in repeatable tests. Where the legacy and modern systems can run against comparable test data, we compare outcomes such as invoice totals, stock balances, ledger entries and report figures.</p>
+
+      <h3>4. Test continuously and deploy through GitHub Actions</h3>
+      <p>GitHub Actions can build the frontend and backend and run unit, API and browser tests on each pull request. A passing build can deploy automatically to staging for business-user testing. After sign-off, the same workflow can deploy the release to Azure and run smoke tests to confirm that critical functions are working.</p>
+
+      <h3>5. Use AI-assisted testing to cover more business scenarios</h3>
+      <p>For MSMEs, we start with Playwright and GitHub Copilot, using Playwright Test Agents where the project setup supports them. Playwright runs repeatable browser tests. Its agents can help explore workflows and draft tests, while Copilot can help engineers write and maintain test code. This approach can start without a separate low-code testing subscription. AI usage and CI costs depend on the plans and volumes involved.</p>
+      <p class="am-links"><a href="https://playwright.dev/docs/test-agents">Playwright Test Agents</a> <a href="https://docs.github.com/en/copilot/get-started/plans">GitHub Copilot</a></p>
+      <p>We use AI to propose scenarios such as rejected approvals, duplicate submissions, partial returns and end-of-period transactions. Engineers verify expected results against the approved rules before adding those scenarios to the test suite. Business users then validate real workflows in staging before release.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="prose svc-col am-col">
+        <h2>What you receive</h2>
+        <ul>
+          <li>A documented baseline of existing workflows, rules and dependencies.</li>
+          <li>An agreed modernization plan with module priorities, target architecture and acceptance criteria.</li>
+          <li>Modernized modules with repeatable tests for the agreed business workflows.</li>
+          <li>A deployment and handover package covering release steps, verification, rollback and ongoing support.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="svc-cta">
+    <Cta
+      title="Start with one application or one critical module"
+      text="Tell us what your application does, where it runs today and which workflow is hardest to maintain. We’ll discuss what needs to carry forward, what can improve and which module makes sense for the first release."
+      button="Discuss Your Application"
+      href="/contact-us/"
+      demo={false}
+    />
+  </div>
+</Base>
+
+<style>
+  .am-col ol.am-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .am-col .am-strip li { display: flex; align-items: center; gap: 12px; padding: 0; font-weight: 600; font-size: 15px; color: var(--ink); }
+  .am-col .am-strip li::before { content: none; }
+  .am-col .am-strip li + li::before { content: "→"; position: static; color: var(--blue); }
+  .am-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  @media (max-width: 640px) {
+    .am-col ol.am-strip { flex-direction: column; align-items: flex-start; }
+    .am-col .am-strip li + li::before { content: "↓"; }
+  }
+</style>

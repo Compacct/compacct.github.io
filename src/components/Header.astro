@@ -1,10 +1,11 @@
 ---
-import { site, mainNav, products, industryGroups, storyLinks } from '../data/site';
+import { site, mainNav, products, services, industryGroups, storyLinks } from '../data/site';
 
 const path = Astro.url.pathname;
 const isCurrent = (item: (typeof mainNav)[number]) => {
   if (item.href === '/') return path === '/';
   if (item.menu === 'solutions') return products.some((p) => path.startsWith(`/${p.slug}/`));
+  if (item.menu === 'services') return path.startsWith('/services/');
   if (item.menu === 'industries') return industryGroups.some((g) => g.items.some((i) => path.startsWith(`/${i.slug}/`)));
   if (item.menu === 'story') return storyLinks.some((s) => path.startsWith(s.href)) || path.startsWith('/works/');
   return path.startsWith(item.href);
@@ -24,13 +25,6 @@ const productIcons: Record<string, string> = {
 const chevron ='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 ---
 
-<div class="topbar">
-  <div class="wrap">
-    <span>Talk to our team: {site.phones.join(' / ')}</span>
-    <a href={site.demoUrl}>Book A Demo →</a>
-  </div>
-</div>
-
 <header class="site-header" id="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Compacct Cloud, home">
@@ -40,7 +34,7 @@ const chevron ='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="tru
 
     <nav class="nav" aria-label="Main">
       {mainNav.map((item) => (
-        <div class:list={['nav__item', { 'nav__item--mega': item.menu && item.menu !== 'story' }]}>
+        <div class:list={['nav__item', { 'nav__item--mega': item.menu === 'solutions' || item.menu === 'industries' }]}>
           <a class="nl" href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>
             {item.label}
             {item.menu && <Fragment set:html={chevron} />}
@@ -66,6 +60,17 @@ const chevron ='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="tru
                   ))}
                 </div>
               </div>
+            </div>
+          )}
+
+          {item.menu === 'services' && (
+            <div class="mega mega--story">
+              {services.map((s) => (
+                <a class="dd-link dd-link--tight" href={`/services/${s.slug}/`}>
+                  <span class="dd-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={s.icon} /></svg></span>
+                  <span class="dd-txt"><strong>{s.name}</strong></span>
+                </a>
+              ))}
             </div>
           )}
 
@@ -115,6 +120,10 @@ const chevron ='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="tru
     <details>
       <summary>Solutions</summary>
       {products.map((p) => <a href={`/${p.slug}/`}>{p.name}</a>)}
+    </details>
+    <details>
+      <summary>Services</summary>
+      {services.map((s) => <a href={`/services/${s.slug}/`}>{s.name}</a>)}
     </details>
     <details>
       <summary>Industries</summary>

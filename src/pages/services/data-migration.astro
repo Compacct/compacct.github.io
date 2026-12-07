@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+
+const img = '/images/azure-data-migration-hero';
+const alt = 'Legacy database records and their linked images passing through validation into cloud storage.';
+const components = [
+  ['Azure SQL Database', 'Transactional and master data such as customers, products, invoices and ledger entries.'],
+  ['Azure SQL Managed Instance', 'SQL Server migrations where compatibility with existing database features needs closer attention.'],
+  ['Azure Blob Storage', 'Images, scanned invoices, signed documents and other attachments extracted from database fields or legacy folders.'],
+  ['Azure Data Factory or custom migration jobs', 'Repeatable extraction, transformation and loading, with run logs and controlled batch retries.'],
+  ['Azure Managed Redis', 'Optional caching for frequently accessed information where the workload justifies it. Business records remain in the application database.'],
+];
+---
+
+<Base
+  title="Data Migration"
+  seoTitle="Azure Data Migration Services | Compacct"
+  description="Migrate legacy databases, images, and documents to Azure. Iconwizard assesses your data, runs a pilot, and reconciles records before go-live."
+  image={`${img}-social.jpg`}
+  imageAlt={alt}
+>
+  <PageHero title="Azure Data Migration for Legacy Systems" crumbs={[{ label: 'Services' }, { label: 'Data Migration' }]}>
+    <p slot="before" class="eyebrow">Data Migration</p>
+    <Fragment slot="after-lead">
+      <p class="svc-tagline">Move your business data to Azure with its history intact.</p>
+      <p class="page-hero__lead">Iconwizard helps businesses migrate on-premises databases, images, and documents to Microsoft Azure. We assess the source with private AI and custom MCP tools, run a pilot, and reconcile the migrated data before go-live. Records and their supporting files stay linked so your team can retrieve them in the new system.</p>
+    </Fragment>
+    <a class="btn btn--navy btn--lg" href="/contact-us/">Discuss Your Data Migration</a>
+    <a class="btn btn--ghost btn--lg" href="#migration-process">See Our Migration Process</a>
+    <img
+      slot="image"
+      class="svc-hero-img"
+      src={`${img}-1280.webp`}
+      srcset={`${img}-800.webp 800w, ${img}-1280.webp 1280w`}
+      sizes="(max-width: 980px) calc(100vw - 40px), 600px"
+      width="1280"
+      height="720"
+      alt={alt}
+      fetchpriority="high"
+      decoding="async"
+    />
+  </PageHero>
+
+  <section class="section wrap">
+    <div class="prose svc-col">
+      <h2>What is data migration?</h2>
+      <p>Data migration is the process of moving records, files and their relationships into a new system so the business can use them with confidence. A lift-and-shift copies data as it exists. A planned migration also establishes what the data means, how it maps to the new system, what needs to be corrected and what should be retained as history.</p>
+      <p>For example, a legacy system might store a customer’s name differently across billing and accounting, keep scanned invoices inside the database, and use an old customer code in outstanding reports. We identify those cases before migration and agree with your team on how to handle them.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <div class="prose svc-col">
+        <h2>Assess your legacy data with private AI and MCP</h2>
+        <p>Our custom Model Context Protocol (MCP) tools let an approved private large language model examine the database metadata, profiling summaries and approved samples needed for discovery. During assessment, access is scoped and read-only. Repeatable database queries produce the counts and comparisons, while the model helps identify patterns and explain exceptions for review.</p>
+        <p>We look for missing values, duplicate records, inconsistent identifiers, broken references and dependencies between transactions and files. We also review how your team uses the data. A field that looks obsolete may still drive a report or a period-end reconciliation. Together we document which records to migrate, clean, archive or hold for review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="prose svc-col">
+      <h2>Where your data goes in Azure</h2>
+      <p>We select Azure components after reviewing the application dependencies, data volume, retention requirements and operating budget.</p>
+      <table class="dm-table">
+        <thead>
+          <tr><th scope="col">Azure component</th><th scope="col">What it can support</th></tr>
+        </thead>
+        <tbody>
+          {components.map(([name, use]) => <tr><th scope="row">{name}</th><td>{use}</td></tr>)}
+        </tbody>
+      </table>
+
+      <h3>Migrate database images and documents to Azure Blob Storage</h3>
+      <p>We extract images and documents from legacy database fields or folders into Azure Blob Storage, then store a stable reference against the corresponding record in the target database. The application retrieves the file through its access controls.</p>
+      <figure class="dm-flow">
+        <div class="dm-card">Legacy invoice and scan</div>
+        <div class="dm-feed"><span class="dm-sr">feeds</span></div>
+        <div class="dm-azure">
+          <div class="dm-card">Azure SQL invoice record</div>
+          <div class="dm-ref">Attachment reference</div>
+          <div class="dm-card">Azure Blob Storage scan</div>
+        </div>
+      </figure>
+      <p>For example, a scanned invoice moves to Blob Storage while the invoice number, customer and accounting details move to Azure SQL. We verify that the file arrived intact and opens from the right invoice. Missing or unlinked files go into an exception report.</p>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="migration-process">
+    <div class="wrap">
+      <div class="prose svc-col">
+        <h2>How we manage the migration</h2>
+
+        <h3>1. Agree on scope and success criteria</h3>
+        <p>We inventory the databases, folders and exports in use. With your business and IT teams, we agree on how much history to keep, who owns each data set, when a cutover is possible and what evidence is needed for sign-off. For an accounts migration, that could include opening balances, period debit and credit totals, and outstanding amounts by customer or vendor.</p>
+
+        <h3>2. Map the data and set up a secure transfer path</h3>
+        <p>We map source records to the target, including identifiers, data types, date formats and attachment references. We agree on handling for missing values, duplicates and undocumented exceptions.</p>
+        <p>We establish an approved, encrypted path to Azure. Depending on the environment, this can use private connectivity such as a VPN, or a self-hosted integration runtime with access to the legacy network. Migration pipelines perform the bulk transfer. Custom MCP tools can support approved orchestration, run-status checks and audit queries.</p>
+
+        <h3>3. Run a representative pilot</h3>
+        <p>We select a limited but representative sample, such as one branch or accounting period. The pilot includes master records, transactions, related documents and known exceptions. Users open records, verify that attachments appear against the right entries and compare reports from both systems in a test environment.</p>
+        <p>We document differences, refine the mappings and rerun the pilot where needed. Your team approves the pilot against the agreed checks before the wider migration begins.</p>
+
+        <h3>4. Automate the full migration in batches</h3>
+        <p>After approval, the pipelines extract, transform and load data in controlled batches. Run logs show what was loaded, skipped or rejected. Stable source identifiers help prevent duplicate entries when a batch is retried. Where the source exposes changes reliably, we can load the history first and capture remaining changes closer to cutover.</p>
+
+        <h3>5. Reconcile the results with AI-assisted auditing</h3>
+        <p>Automated checks compare record counts, financial totals, relationships and file integrity. AI-assisted auditing helps group anomalies, explain recurring discrepancies and prioritise exceptions for investigation. Reviewers trace material differences to the supporting records and apply the approved business rules.</p>
+        <p>For example, invoice counts may match even if receipts were allocated to the wrong bills. We check the allocations and balances the business relies on as well as the totals.</p>
+
+        <h3>6. Cut over, verify and hand over</h3>
+        <p>During the agreed cutover window, we complete the final load, repeat critical checks and verify priority workflows. The cutover plan defines when to proceed, when to pause and how to return to the legacy workflow if acceptance criteria are missed.</p>
+        <p>Your team receives the mapping document, migration logs, reconciliation results, open exceptions and handover notes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="prose svc-col">
+      <h2>Frequently asked questions</h2>
+      <h3>Can images and documents stored in our database move with the records?</h3>
+      <p>Yes. We can extract supported attachments to Azure Blob Storage, link them to the right destination records, and report missing or unmatched files.</p>
+      <h3>How do you check that the migrated balances are correct?</h3>
+      <p>We agree on reconciliation checks before the pilot. Depending on the project, these can include opening balances, period totals, outstanding amounts and invoice-level allocations. We document exceptions and review the results with your team before sign-off.</p>
+      <h3>Can you modernize the application during the migration?</h3>
+      <p>Yes. We can plan <a href="/services/application-modernization/">application modernization on Azure</a> alongside data migration and coordinate module releases with the data needed by each release.</p>
+    </div>
+  </section>
+
+  <div class="svc-cta">
+    <Cta
+      title="Start with a pilot that reflects your business"
+      text="Tell us where your data lives, which records and attachments matter most, and which reports must reconcile. We’ll help define a pilot that shows what will move, how it will be checked and what your team will approve before go-live."
+      button="Discuss Your Data Migration"
+      href="/contact-us/"
+      demo={false}
+    />
+  </div>
+</Base>
+
+<style>
+  .dm-table { width: 100%; border-collapse: collapse; background: #fff; font-size: 16px; line-height: 1.5; }
+  .dm-table th, .dm-table td { border: 1px solid var(--line); padding: 14px 18px; text-align: left; vertical-align: top; }
+  .dm-table thead th { background: var(--tint); color: var(--ink); }
+  .dm-table tbody th { width: 34%; font-weight: 600; color: var(--ink); }
+
+  .dm-flow { display: flex; align-items: center; margin-inline: 0; margin-bottom: 0; }
+  .dm-card { flex: 1; padding: 20px; border: 1px solid #b7cdf0; border-radius: 12px; background: var(--tint); text-align: center; font-weight: 600; font-size: 15px; color: var(--ink); }
+  /* decorative connectors: drawn in CSS so screen readers only hear the card text */
+  .dm-feed { position: relative; flex: 0 0 60px; height: 2px; background: var(--blue); }
+  .dm-feed::after { content: ""; position: absolute; right: 0; top: -4px; border: 5px solid transparent; border-left-color: var(--blue); border-right: 0; }
+  .dm-azure { flex: 1.2; display: flex; flex-direction: column; align-items: stretch; padding: 14px; border: 1px dashed #9cc0f2; border-radius: 16px; }
+  .dm-azure .dm-card { flex: none; background: #fff; }
+  .dm-ref { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: var(--blue); }
+  .dm-ref::before, .dm-ref::after { content: ""; width: 2px; height: 14px; background: var(--blue); }
+  .dm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    .dm-table { font-size: 14px; }
+    .dm-table th, .dm-table td { padding: 10px; overflow-wrap: anywhere; }
+    .dm-flow { flex-direction: column; align-items: stretch; }
+    .dm-card, .dm-azure { flex: none; }
+    .dm-feed { flex: none; align-self: center; width: 2px; height: 32px; }
+    .dm-feed::after { right: -4px; top: auto; bottom: 0; border: 5px solid transparent; border-top-color: var(--blue); border-bottom: 0; }
+  }
+</style>

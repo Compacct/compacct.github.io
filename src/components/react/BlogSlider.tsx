@@ -15,11 +15,13 @@ export default function BlogSlider(props: { posts: Post[] } & Partial<Record<'c0
   const [per, setPer] = useState(3);
   const [i, setI] = useState(0);
   useEffect(() => {
-    const update = () => { setPer(perView()); setI(0); };
+    const update = () => setPer(perView());
     update();
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
   }, []);
+  // Rewind only when the layout changes: phones also fire resize when the address bar hides or shows
+  useEffect(() => setI(0), [per]);
   const last = Math.max(0, posts.length - per);
   const go = (d: number) => setI((i + d + last + 1) % (last + 1));
   return (
