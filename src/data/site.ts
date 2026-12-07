@@ -1,10 +1,10 @@
 // Single source for site-wide facts and navigation.
-// Text is taken from the current WordPress site (database backup of 2026-12-01).
+// Text first drafted from the earlier site's content (2026-12-01).
 
 export const site = {
   name: 'Compacct Cloud',
   tagline: 'The Cloud ERP & CRM Solution',
-  url: 'https://compacct.cloud',
+  url: 'https://www.compacct.cloud',
   company: 'Iconwizard Technologies Pvt. Ltd.',
   phones: ['9830083322', '9007716803'],
   email: 'info@compacct.cloud',

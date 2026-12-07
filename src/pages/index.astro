@@ -28,10 +28,18 @@ const org = {
   name: 'Compacct Cloud',
   legalName: site.company,
   url: site.url,
+  logo: new URL('/brand/compacct-logo.png', site.url).toString(),
   email: site.email,
   telephone: site.phones[0],
   address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Kolkata', addressRegion: 'West Bengal' },
   sameAs: site.social.map((s) => s.href),
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  url: `${site.url}/`,
+  publisher: { '@type': 'Organization', name: site.company },
 };
 const apps = products.map((p) => ({
   '@context': 'https://schema.org',
@@ -51,7 +59,7 @@ const overviewImg: Record<string, string> = {
 };
 ---
 
-<Base title={site.name} seoTitle="COMPACCT | Cloud ERP & CRM Software for Multi-Location Businesses" description="Manage finance, inventory, sales, customer relationships, retail billing and HR with COMPACCT cloud business software. Book a personalised demo." jsonLd={[org, ...apps]}>
+<Base title={site.name} seoTitle="COMPACCT | Cloud ERP & CRM Software for Multi-Location Businesses" description="Manage finance, inventory, sales, customer relationships, retail billing and HR with COMPACCT cloud business software. Book a personalised demo." jsonLd={[website, org, ...apps]}>
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__c1" aria-hidden="true"></div>

@@ -1,15 +1,65 @@
 ---
+// Shown by GitHub Pages for any address that does not exist (served as /404.html).
 import Base from '../layouts/Base.astro';
+import { products, services } from '../data/site';
+
+const links = [
+  { title: 'Solutions', text: 'Cloud ERP, CRM, POS and HRMS', href: `/${products[0].slug}/` },
+  { title: 'Services', text: 'Modernization, migration, AI and integrations', href: `/services/${services[0].slug}/` },
+  { title: 'Case Studies', text: 'How our clients run on COMPACCT', href: '/case-studies/' },
+  { title: 'Blogs', text: 'Guides on ERP, CRM and cloud software', href: '/blogs/' },
+  { title: 'About Us', text: 'The team behind COMPACCT', href: '/about-us/' },
+  { title: 'Book a Demo', text: 'See COMPACCT with your own data', href: '/book-a-demo/' },
+];
 ---
 
-<Base title="Page not found" noindex>
-  <section class="wrap notfound">
-    <span class="eyebrow">Error 404</span>
-    <h1 style="font-size:clamp(34px,4vw,52px);font-weight:400">This page could not be found</h1>
-    <p class="lead-text">The page may have moved. Try one of these instead.</p>
-    <div class="page-hero__actions" style="justify-content:center">
-      <a class="btn btn--primary btn--lg" href="/">Go to the home page</a>
-      <a class="btn btn--ghost btn--lg" href="/contact-us/">Contact Us</a>
+<Base title="Page not found" description="The page you are looking for could not be found on Compacct Cloud." noindex>
+  <section class="page-hero hero nf" aria-labelledby="nf-title" style="overflow:hidden">
+    <div class="page-hero__shapes" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+    <div class="wrap nf__inner up">
+      <svg class="nf__art" viewBox="0 0 420 170" role="img" aria-label="404">
+        <text x="0" y="140" class="nf__num">4</text>
+        <g transform="translate(118 22) scale(4.4)">
+          <path d="M11 27a10 10 0 0 1-1-20A13 13 0 0 1 34 10a8.5 8.5 0 0 1-1 17Z" fill="#fff" stroke="#0a58c2" stroke-width=".9"/>
+          <circle cx="16" cy="17" r="1.6" fill="#0b1f3a"/><circle cx="26" cy="17" r="1.6" fill="#0b1f3a"/>
+          <path d="M17.5 23a4.5 3 0 0 1 7 0" fill="none" stroke="#0b1f3a" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <text x="420" y="140" text-anchor="end" class="nf__num">4</text>
+      </svg>
+      <span class="eyebrow">Error 404</span>
+      <h1 id="nf-title">This page could not be found</h1>
+      <p class="page-hero__lead">The address may be mistyped, or the page may have moved. Try one of the links below.</p>
+      <div class="page-hero__actions">
+        <a class="btn btn--navy btn--lg" href="/">Go to the home page</a>
+        <a class="btn btn--ghost btn--lg" href="/contact-us/">Contact Us</a>
+      </div>
     </div>
   </section>
+
+  <section class="wrap nf__links" aria-label="Popular pages">
+    {links.map((l) => (
+      <a class="nf__card" href={l.href}>
+        <strong>{l.title}</strong>
+        <span>{l.text}</span>
+        <i aria-hidden="true">→</i>
+      </a>
+    ))}
+  </section>
 </Base>
+
+<style>
+  .nf__inner { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-block: 56px 84px; }
+  .nf__art { width: min(420px, 80vw); height: auto; }
+  .nf__num { font-size: 170px; font-weight: 700; fill: #0b1f3a; letter-spacing: -4px; }
+  .nf h1 { font-size: clamp(32px, 4vw, 52px); font-weight: 400; margin: 0; }
+  .nf .page-hero__lead { max-width: 560px; }
+  .nf .page-hero__actions { justify-content: center; }
+  .nf__links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-block: 64px 88px; }
+  .nf__card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 52px 22px 24px; border: 1px solid #dbe6f5; border-radius: 16px; background: #fff; color: #0b1f3a; text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .nf__card strong { font-size: 18px; }
+  .nf__card span { color: #5a7194; font-size: 15px; }
+  .nf__card i { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 20px; color: #0a58c2; }
+  .nf__card:hover, .nf__card:focus-visible { border-color: #0a58c2; box-shadow: 0 14px 30px rgba(20,48,92,.12); transform: translateY(-2px); }
+  @media (max-width: 900px) { .nf__links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .nf__links { grid-template-columns: 1fr; padding-block: 40px 56px; } .nf__inner { padding-block: 32px 56px; } }
+</style>
