@@ -26,7 +26,7 @@ const ld = JSON.stringify(breadcrumbLd(crumbs, Astro.url.pathname));
       <slot name="after-lead" />
       <div class="page-hero__actions"><slot /></div>
     </div>
-    {Astro.slots.has('image') && <div class="page-hero__media up" style="animation-delay:.2s"><slot name="image" /></div>}
+    {Astro.slots.has('image') && <div class="page-hero__media up" style="animation-delay:.2s"><div class="glass"><slot name="image" /></div></div>}
     {media && (
       <div class="page-hero__media up" style="animation-delay:.2s">
         <div class="glass"><Art kind={art} /></div>
